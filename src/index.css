@@ -5,7 +5,7 @@
     font-weight: 400 600 700;
     font-display: swap;
     font-style: normal;
-    src: url("./assets/fonts/RedHatText-VariableFont_wght.ttf");
+    src: url("/assets/fonts/RedHatText-VariableFont_wght.ttf");
 }
 @theme{
     --color-red: hsl(14, 86%, 42%);
