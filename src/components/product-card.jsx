@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export const ProductCard = ({image, name, category, price}) => {
+export const ProductCard = ({ image, name, category, price }) => {
   const [quantity, setQuantity] = useState(0);
 
   const addQuantity = () => {
@@ -14,8 +14,8 @@ export const ProductCard = ({image, name, category, price}) => {
   return (
     <div className="relative">
       <picture>
-        <source media="(min-width: 768px)" srcSet={image.tablet}/>
-        <source media="(min-width: 1440px)" srcSet={image.desktop}/>
+        <source media="(min-width: 768px)" srcSet={image.tablet} />
+        <source media="(min-width: 1440px)" srcSet={image.desktop} />
         <img
           src={image.mobile}
           alt="Waffle with Berries"
@@ -40,11 +40,21 @@ export const ProductCard = ({image, name, category, price}) => {
         </div>
       ) : (
         <button
-          className="bg-rose-50 border border-rose-300 rounded-full flex justify-center items-center gap-2 p-3 w-40 absolute top-[190px] right-0 left-0 mx-auto cursor-pointer border-1.5 hover:border-red transition-colors duration-300"
+          className="bg-rose-50 border border-rose-300 rounded-full flex justify-center items-center gap-2 p-3 w-40 absolute top-[190px] right-0 left-0 mx-auto cursor-pointer overflow-hidden group"
           onClick={addQuantity}
         >
-          <img src="./assets/images/icon-add-to-cart.svg" alt="Add to Cart" />
-          <span>Add to Cart</span>
+          <span className="relative z-10 flex items-center gap-2">
+            <img alt="Add to Cart" src="./assets/images/icon-add-to-cart.svg" />
+            <span>Add to Cart</span>
+          </span>
+
+          {/* Borde superior */}
+          <span className="absolute top-0 left-0 w-0 h-0.5 bg-red transition-all duration-300 group-hover:w-full rounded-t-full"></span>
+
+
+          {/* Borde inferior */}
+          <span className="absolute bottom-0 right-0 w-0 h-0.5 bg-red transition-all duration-300 group-hover:w-full delay-300 rounded-b-full"></span>
+
         </button>
       )}
 
