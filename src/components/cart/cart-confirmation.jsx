@@ -1,11 +1,13 @@
 import { CartItemConfirmation } from "./cart-item-confirmation";
 import { OrderTotal } from "./order-total";
 import { ButtonOrder } from "./button-order";
+import { useCartStore } from '../../store/cart.store'
 
 export const CartConfirmation = () => {
+  const {isClose, toggleIsClose} = useCartStore();
   return (
     <dialog
-      open
+      hidden={isClose}
       className="bg-black/50 w-full fixed h-screen grid place-items-center"
     >
       <div className="bg-white w-[375px] md:w-[600px] py-10 px-6 rounded-xl">
@@ -21,7 +23,7 @@ export const CartConfirmation = () => {
           <CartItemConfirmation />
           <OrderTotal />
         </div>
-        <ButtonOrder text="Start New Order" />
+        <ButtonOrder onClick={toggleIsClose} text="Start New Order"/>
       </div>
     </dialog>
   );

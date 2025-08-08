@@ -14,7 +14,7 @@ function App() {
           <CartContainer />
         </article>
       </section>
-      {/* <CartConfirmation /> */}
+      <CartConfirmation />
     </main>
   );
 }

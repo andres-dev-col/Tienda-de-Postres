@@ -43,7 +43,7 @@ export const ProductCard = ({ image, name, category, price }) => {
           className="bg-rose-50 border border-rose-300 rounded-full flex justify-center items-center gap-2 p-3 w-40 absolute top-[190px] right-0 left-0 mx-auto cursor-pointer overflow-hidden group"
           onClick={addQuantity}
         >
-          <span className="relative z-10 flex items-center gap-2">
+          <span className="relative flex items-center gap-2">
             <img alt="Add to Cart" src="./assets/images/icon-add-to-cart.svg" />
             <span>Add to Cart</span>
           </span>
