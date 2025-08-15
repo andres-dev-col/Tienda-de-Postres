@@ -18,6 +18,7 @@ export const ProductCard = ({ image, name, category, price }) => {
 
     if(quantity === 1){
       addItemToCart({
+        image,
         name, 
         price,
         quantity: newQuantity,
@@ -26,6 +27,7 @@ export const ProductCard = ({ image, name, category, price }) => {
     }
 
     updateCartQuantity({
+      image,
       name,
       price,
       quantity: newQuantity,
@@ -43,6 +45,7 @@ export const ProductCard = ({ image, name, category, price }) => {
     }
 
     updateCartQuantity({
+      image,
       name,
       price,
       quantity: newQuantity,

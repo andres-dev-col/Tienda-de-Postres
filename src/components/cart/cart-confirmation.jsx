@@ -4,7 +4,12 @@ import { ButtonOrder } from "./button-order";
 import { useCartStore } from '../../store/cart.store'
 
 export const CartConfirmation = () => {
-  const {isClose, toggleIsClose, cart} = useCartStore();
+  const {isClose, toggleIsClose, cart, resetCart} = useCartStore();
+
+  const handleNewOrder = () => {
+    toggleIsClose()
+    resetCart()
+  }
   return (
     <dialog
       hidden={isClose}
@@ -25,7 +30,7 @@ export const CartConfirmation = () => {
           }
           <OrderTotal />
         </div>
-        <ButtonOrder onClick={toggleIsClose} text="Start New Order"/>
+        <ButtonOrder onClick={handleNewOrder} text="Start New Order"/>
       </div>
     </dialog>
   );
