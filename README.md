@@ -1,69 +1,64 @@
-# React + TypeScript + Vite
+# Proyecto de Carrito de Postres
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación web desarrollada con React, TypeScript y Vite. Su propósito es simular una tienda online de postres, donde los usuarios pueden ver una lista de productos, agregarlos a un carrito y simular una compra.
 
-Currently, two official plugins are available:
+## Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   **Listado de postres:** Muestra una variedad de postres con sus nombres, imágenes y precios.
+*   **Carrito de compras:** Permite a los usuarios agregar y eliminar postres del carrito.
+*   **Confirmación de orden:** Simula el proceso de confirmación de la orden con un resumen de los productos y el total a pagar.
 
-## Expanding the ESLint configuration
+## Ejecución
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Para ejecutar este proyecto en tu entorno local, sigue estos pasos:
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1.  **Clona el repositorio:**
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+    ```bash
+    git clone [URL del repositorio]
+    ```
+2.  **Instala las dependencias:**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    ```bash
+    npm install
+    ```
+3.  **Inicia el servidor de desarrollo:**
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+    ```bash
+    npm run dev
+    ```
+4.  **Abre el navegador:**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    Abre tu navegador web y visita la dirección que se muestra en la consola después de ejecutar el comando `npm run dev` (normalmente `http://localhost:5173/`).
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tecnologías utilizadas
+
+*   React
+*   TypeScript
+*   Vite
+*   Tailwind CSS
+
+## Estructura del proyecto
+
+*   `src/`: Contiene el código fuente de la aplicación.
+    *   `App.tsx`: Componente principal de la aplicación.
+    *   `components/`: Componentes reutilizables.
+        *   `card-container.jsx`: Contenedor de las tarjetas de postres.
+        *   `product-card.jsx`: Tarjeta individual de un postre.
+        *   `cart/`: Componentes relacionados con el carrito de compras.
+            *   `button-order.jsx`: Botón para realizar la orden.
+            *   `cart-confirmation.jsx`: Componente de confirmación de la orden.
+            *   `cart-container.jsx`: Contenedor del carrito de compras.
+            *   `cart-item-confirmation.jsx`: Item individual en la confirmación de la orden.
+            *   `cart-item.jsx`: Item individual en el carrito de compras.
+            *   `order-total.jsx`: Componente que muestra el total de la orden.
+    *   `index.css`: Estilos generales de la aplicación.
+    *   `main.tsx`: Punto de entrada de la aplicación.
+    *   `store/`: Contiene la lógica del store (en este caso, un store simple para el carrito).
+        *   `cart.store.js`: Lógica del store del carrito.
+    *   `vite-env.d.ts`: Archivo de definición de tipos para Vite.
+*   `public/`: Contiene archivos estáticos como imágenes y fuentes.
+
+## Personalización
+
+Puedes personalizar la aplicación modificando los componentes en el directorio `src/components/` y los estilos en `src/index.css`. También puedes agregar nuevos postres modificando el archivo `data.json`.
