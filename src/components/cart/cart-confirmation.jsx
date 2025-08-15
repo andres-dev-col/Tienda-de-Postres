@@ -4,7 +4,7 @@ import { ButtonOrder } from "./button-order";
 import { useCartStore } from '../../store/cart.store'
 
 export const CartConfirmation = () => {
-  const {isClose, toggleIsClose} = useCartStore();
+  const {isClose, toggleIsClose, cart} = useCartStore();
   return (
     <dialog
       hidden={isClose}
@@ -18,9 +18,11 @@ export const CartConfirmation = () => {
         <h2 className="text-[2.5rem] font-bold">Order Confirmed</h2>
         <p className="text-sm text-rose-500">We hope you enjoy your food!</p>
         <div className="bg-rose-50 py-6 px-4">
-          <CartItemConfirmation />
-          <CartItemConfirmation />
-          <CartItemConfirmation />
+          {
+            cart.map((item) => (
+              <CartItemConfirmation key={item.name} {...item} />
+            ))
+          }
           <OrderTotal />
         </div>
         <ButtonOrder onClick={toggleIsClose} text="Start New Order"/>

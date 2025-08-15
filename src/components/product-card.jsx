@@ -1,14 +1,52 @@
 import React, { useState } from "react";
+import { useCartStore } from "../store/cart.store";
 
 export const ProductCard = ({ image, name, category, price }) => {
-  const [quantity, setQuantity] = useState(0);
+  // const [quantity, setQuantity] = useState(0);
+  let quantity = 0;
+  const { addItemToCart, updateCartQuantity, removeItemFromCart, cart }  = useCartStore();
+
+  const itemInCart = cart.filter((item) => item.name === name)
+
+  if(itemInCart.length > 0){
+    quantity = itemInCart[0].quantity
+  }
 
   const addQuantity = () => {
-    setQuantity(quantity + 1);
+    let newQuantity = quantity + 1
+    quantity = newQuantity;
+
+    if(quantity === 1){
+      addItemToCart({
+        name, 
+        price,
+        quantity: newQuantity,
+      })
+      return;
+    }
+
+    updateCartQuantity({
+      name,
+      price,
+      quantity: newQuantity,
+    })
+   
   };
 
   const subQuantity = () => {
-    setQuantity(quantity - 1);
+    let newQuantity = quantity - 1
+    quantity = newQuantity;
+    
+    if(newQuantity === 0){
+      removeItemFromCart(name)
+      return;
+    }
+
+    updateCartQuantity({
+      name,
+      price,
+      quantity: newQuantity,
+    })
   };
 
   return (
